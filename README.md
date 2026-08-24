@@ -1,48 +1,94 @@
-# AI Social Media Analyzer
+AI Social Media Content Analyzer
 
-An AI-powered web application that analyzes uploaded PDF and image content and provides useful insights for creating better social media posts.
+An AI-powered web application that analyzes PDF and image content, extracts text, evaluates content quality, identifies strengths and improvements, and generates social-media-ready content.
 
-## Features
+🚀 Live Demo
 
-- Upload PDF or image files
-- Extract text from uploaded content
-- Analyze content using AI
-- Identify content strengths
-- Suggest improvements
-- Generate social media content ideas
-- Suggest relevant hashtags
-- Display an overall content score
+Frontend:
+https://ai-social-media-analyzer.vercel.app/
 
-## Tech Stack
+Backend API:
+https://ai-social-media-analyzer.onrender.com/
 
-### Frontend
-- React
-- Vite
-- JavaScript
-- CSS
+API Documentation:
+https://ai-social-media-analyzer.onrender.com/docs
 
-### Backend
-- Python
-- FastAPI
-- OCR for image text extraction
-- PDF text extraction
-- AI-powered content analysis
-
-## Project Structure
-
-```text
+✨ Features
+📄 PDF text extraction
+🖼️ Image OCR using Tesseract
+🤖 Automated content analysis
+📊 Content quality score
+💪 Content strengths detection
+🚀 Improvement suggestions
+✨ Social-media-ready content generation
+📈 Content performance overview
+📋 Copy generated content
+🌐 Production deployment with Vercel and Render
+🛠️ Tech Stack
+Frontend
+React
+Vite
+JavaScript
+CSS
+Backend
+Python
+FastAPI
+Uvicorn
+PyMuPDF
+Pillow
+Pytesseract
+Deployment
+Frontend: Vercel
+Backend: Render
+Source Control: GitHub
+🏗️ Architecture
+User
+  │
+  ▼
+Vercel
+React + Vite Frontend
+  │
+  │ POST /api/analyze
+  ▼
+Render
+FastAPI Backend
+  │
+  ├── PDF Extraction
+  │
+  ├── Image OCR
+  │
+  └── Content Analysis
+  │
+  ▼
+Analysis Result
+  │
+  ▼
+React Results Dashboard
+📁 Project Structure
 ai-social-media-analyzer/
 │
 ├── backend/
 │   ├── app/
 │   │   ├── routes/
+│   │   │   └── analysis.py
 │   │   ├── services/
-│   │   └── utils/
+│   │   │   ├── content_analyzer.py
+│   │   │   ├── ocr_service.py
+│   │   │   └── pdf_extractor.py
+│   │   ├── utils/
+│   │   │   └── file_validation.py
+│   │   └── main.py
+│   │
 │   └── requirements.txt
 │
 ├── frontend/
 │   ├── public/
 │   ├── src/
+│   │   ├── assets/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   ├── index.css
+│   │   └── main.jsx
 │   ├── package.json
 │   └── vite.config.js
 │
@@ -51,36 +97,46 @@ ai-social-media-analyzer/
 │
 ├── .gitignore
 └── README.md
+⚙️ Run Locally
+Clone the repository
+git clone https://github.com/HRISHITA27/ai-social-media-analyzer.git
+cd ai-social-media-analyzer
+Backend
 
-How to Start the Backend
+Go to the backend directory:
 
-Open PowerShell in the project root:
+cd backend
 
-cd D:\social-media-content-analyzer
+Create a virtual environment:
 
-Create and activate the Python virtual environment:
+python -m venv venv
 
-python -m venv .venv
-.venv\Scripts\Activate.ps1
+Activate it on Windows:
 
-Install the backend dependencies:
+venv\Scripts\activate
 
-pip install -r backend\requirements.txt
+Install dependencies:
+
+pip install -r requirements.txt
 
 Start the FastAPI server:
 
-uvicorn backend.app.main:app --reload
+uvicorn app.main:app --reload
 
-The backend will be available at:
+The API will be available at:
 
 http://127.0.0.1:8000
-How to Start the Frontend
 
-Open a second PowerShell terminal:
+Swagger documentation:
 
-cd D:\social-media-content-analyzer\frontend
+http://127.0.0.1:8000/docs
+Frontend
 
-Install dependencies if needed:
+Open another terminal and go to:
+
+cd frontend
+
+Install dependencies:
 
 npm install
 
@@ -88,15 +144,69 @@ Start the Vite development server:
 
 npm run dev
 
-The frontend will be available at:
+The frontend will normally be available at:
 
 http://localhost:5173
-API Endpoint
+🔌 API Endpoints
+Health Check
+GET /health
+
+Example response:
+
+{
+  "status": "ok"
+}
 Analyze File
 POST /api/analyze
 
-Full local endpoint:
+Accepts PDF, PNG, JPG, and JPEG files.
 
-http://127.0.0.1:8000/api/analyze
+The endpoint extracts the content and returns analysis results including:
 
-The endpoint accepts an uploaded PDF or image file and returns extracted text and content analysis results.
+Content score
+Word count
+Strengths
+Improvements
+Suggested social-media content
+Extraction method
+📸 Screenshot
+
+🌐 Deployment
+
+The application is deployed as two services:
+
+Frontend
+
+Vercel
+https://ai-social-media-analyzer.vercel.app/
+
+Backend
+
+Render
+https://ai-social-media-analyzer.onrender.com/
+
+The frontend communicates with the production FastAPI backend through the /api/analyze endpoint.
+
+🔐 CORS
+
+The production backend allows requests from the deployed Vercel frontend.
+
+Local development is also supported through:
+
+http://localhost:5173
+📌 Future Improvements
+Real LLM-powered content analysis
+User authentication
+Analysis history
+Social media platform-specific optimization
+LinkedIn, Instagram, and X post generation
+Analytics dashboard
+Database integration
+Drag-and-drop file upload
+Cloud file storage
+👩‍💻 Author
+
+Hrishita
+
+GitHub:
+https://github.com/HRISHITA27
