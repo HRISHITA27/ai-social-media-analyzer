@@ -26,10 +26,13 @@ function App() {
     formData.append("file", file);
 
     try {
-      const response = await fetch("http://127.0.0.1:8000/api/analyze", {
-        method: "POST",
-        body: formData,
-      });
+      const response = await fetch(
+        "https://ai-social-media-analyzer.onrender.com/api/analyze",
+        {
+          method: "POST",
+          body: formData,
+        }
+      );
 
       if (!response.ok) {
         throw new Error("Analysis failed");
@@ -39,9 +42,7 @@ function App() {
       setResult(data);
     } catch (error) {
       console.error(error);
-      alert(
-        "Could not analyze the file. Make sure your FastAPI backend is running."
-      );
+      alert("Could not analyze the file. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -162,7 +163,6 @@ function App() {
 
         </section>
 
-
         {/* ANALYZER */}
         <section className="analyzer-section" id="analyzer">
 
@@ -179,7 +179,6 @@ function App() {
             </p>
 
           </div>
-
 
           <div className="upload-card">
 
@@ -209,7 +208,6 @@ function App() {
 
             </label>
 
-
             {file && (
 
               <button
@@ -237,7 +235,6 @@ function App() {
 
         </section>
 
-
         {/* RESULTS */}
         {result && (
 
@@ -256,7 +253,6 @@ function App() {
               </p>
 
             </div>
-
 
             {/* TOP RESULT DASHBOARD */}
 
@@ -296,7 +292,6 @@ function App() {
 
               </div>
 
-
               {/* FILE INFO */}
 
               <div className="file-info-panel">
@@ -317,7 +312,6 @@ function App() {
 
                 </div>
 
-
                 <div className="info-row">
 
                   <span>Filename</span>
@@ -327,7 +321,6 @@ function App() {
                   </strong>
 
                 </div>
-
 
                 <div className="info-row">
 
@@ -339,7 +332,6 @@ function App() {
 
                 </div>
 
-
                 <div className="info-row">
 
                   <span>Extraction</span>
@@ -349,7 +341,6 @@ function App() {
                   </strong>
 
                 </div>
-
 
                 <div className="info-row">
 
@@ -362,7 +353,6 @@ function App() {
                 </div>
 
               </div>
-
 
               {/* SCORE BREAKDOWN */}
 
@@ -386,7 +376,6 @@ function App() {
 
                 </div>
 
-
                 <div className="progress-item">
 
                   <div>
@@ -408,12 +397,12 @@ function App() {
 
                 </div>
 
-
                 <div className="progress-item">
 
                   <div>
 
                     <span>Engagement Potential</span>
+
                     <strong>
                       {Math.min(score + 8, 100)}%
                     </strong>
@@ -432,12 +421,12 @@ function App() {
 
                 </div>
 
-
                 <div className="progress-item">
 
                   <div>
 
                     <span>Optimization</span>
+
                     <strong>
                       {Math.max(score - 3, 0)}%
                     </strong>
@@ -460,7 +449,6 @@ function App() {
 
             </div>
 
-
             {/* STRENGTHS */}
 
             <div className="insights-grid">
@@ -482,7 +470,6 @@ function App() {
                   </div>
 
                 </div>
-
 
                 {result.analysis?.strengths?.map(
                   (item, index) => (
@@ -507,7 +494,6 @@ function App() {
 
               </div>
 
-
               {/* IMPROVEMENTS */}
 
               <div className="insight-box improvement-box">
@@ -527,7 +513,6 @@ function App() {
                   </div>
 
                 </div>
-
 
                 {result.analysis?.improvements?.map(
                   (item, index) => (
@@ -554,7 +539,6 @@ function App() {
 
             </div>
 
-
             {/* AI GENERATED CONTENT */}
 
             <div className="suggested-content">
@@ -576,7 +560,6 @@ function App() {
 
                 </div>
 
-
                 <button
                   className="copy-button"
                   onClick={copyContent}
@@ -586,7 +569,6 @@ function App() {
 
               </div>
 
-
               <div className="generated-content">
 
                 {result.analysis?.suggested_content}
@@ -594,7 +576,6 @@ function App() {
               </div>
 
             </div>
-
 
             {/* EXTRACTED TEXT */}
 
@@ -614,7 +595,6 @@ function App() {
 
         )}
 
-
         {/* FEATURES */}
 
         <section className="features" id="features">
@@ -628,7 +608,6 @@ function App() {
             </h2>
 
           </div>
-
 
           <div className="feature-grid">
 
@@ -647,7 +626,6 @@ function App() {
 
             </div>
 
-
             <div className="feature-card">
 
               <div>📈</div>
@@ -662,7 +640,6 @@ function App() {
               </p>
 
             </div>
-
 
             <div className="feature-card">
 
@@ -684,7 +661,6 @@ function App() {
         </section>
 
       </main>
-
 
       {/* FOOTER */}
 
